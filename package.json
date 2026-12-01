@@ -21,6 +21,7 @@
     "access": "public"
   },
   "scripts": {
+    "advent": "tsx ./src/runner.ts",
     "build": "vp pack",
     "dev": "vp pack --watch",
     "test": "vp test",
@@ -30,6 +31,7 @@
   },
   "devDependencies": {
     "@types/node": "^26.6.5",
+    "tsx": "^4.23.15",
     "typescript": "^7.0.2",
     "vite-plus": "catalog:"
   },
