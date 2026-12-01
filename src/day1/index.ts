@@ -3,24 +3,24 @@ export const findThreeMostCommonItems = (input: number[]) => {
 
   const itemCounter = new Map<number, number>();
 
-  for (let i = 0; i < input.length; i++) {
-    const item = input[i];
+  for (const num of input) {
+    itemCounter.set(num, (itemCounter.get(num) ?? 0) + 1);
+  }
 
-    let newCount;
+  const buckets: number[][] = Array.from({ length: input.length + 1 }, () => []);
+  for (const [num, freq] of itemCounter.entries()) {
+    buckets[freq].push(num);
+  }
 
-    if (itemCounter.get(item)) {
-      newCount = itemCounter.get(item)! + 1;
-      itemCounter.set(item, newCount);
-    } else {
-      newCount = 1;
-      itemCounter.set(item, newCount);
+  const result: number[] = [];
+  for (let i = buckets.length - 1; i >= 0 && result.length < 3; i--) {
+    for (const num of buckets[i]) {
+      result.push(num);
+      if (result.length === 3) break;
     }
   }
 
-  return [...itemCounter]
-    .sort((a, b) => b[1] - a[1])
-    .map((item) => item[0])
-    .slice(0, 3);
+  return result;
 };
 
 export const findThreeLeastCommonItems = (input: number[]) => {
@@ -28,22 +28,22 @@ export const findThreeLeastCommonItems = (input: number[]) => {
 
   const itemCounter = new Map<number, number>();
 
-  for (let i = 0; i < input.length; i++) {
-    const item = input[i];
+  for (const num of input) {
+    itemCounter.set(num, (itemCounter.get(num) ?? 0) + 1);
+  }
 
-    let newCount;
+  const buckets: number[][] = Array.from({ length: input.length + 1 }, () => []);
+  for (const [num, freq] of itemCounter.entries()) {
+    buckets[freq].push(num);
+  }
 
-    if (itemCounter.get(item)) {
-      newCount = itemCounter.get(item)! + 1;
-      itemCounter.set(item, newCount);
-    } else {
-      newCount = 1;
-      itemCounter.set(item, newCount);
+  const result: number[] = [];
+  for (let i = 1; i < buckets.length && result.length < 3; i++) {
+    for (const num of buckets[i]) {
+      result.push(num);
+      if (result.length === 3) break;
     }
   }
 
-  return [...itemCounter]
-    .sort((a, b) => a[1] - b[1])
-    .map((item) => item[0])
-    .slice(0, 3);
+  return result;
 };
