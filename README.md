@@ -1,6 +1,6 @@
 # Advent of Code 2026
 
-My attempt at solving the puzzles from [Advent of Code 2026](https://adventofcode.com/2026/)
+My attempt at solving the puzzles from [Advent of Code 2026](https://adventofcode.com/2026/).
 
 ## Commands
 
@@ -16,8 +16,8 @@ vp install
 vp test
 ```
 
-- Build the library:
+- Run the solver:
 
 ```bash
-vp pack
+vp run advent
 ```
