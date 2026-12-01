@@ -1,16 +1,13 @@
 {
   "name": "advent-of-code-2026",
   "version": "0.0.0",
-  "description": "A starter for creating a TypeScript package.",
-  "homepage": "https://github.com/author/library#readme",
-  "bugs": {
-    "url": "https://github.com/author/library/issues"
-  },
+  "description": "Attempt at Advent of Code 2026",
+  "homepage": "https://github.com/miccheng/advent-of-code-2026",
   "license": "MIT",
-  "author": "Author Name <author.name@mail.com>",
+  "author": "Michael Cheng <mcheng.work@gmail.com>",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/author/library.git"
+    "url": "git+https://github.com/miccheng/advent-of-code-2026.git"
   },
   "files": [
     "dist"

@@ -1,8 +1,8 @@
-# vite-plus-starter
+# Advent of Code 2026
 
-A starter for creating a Vite Plus project.
+My attempt at solving the puzzles from [Advent of Code 2026](https://adventofcode.com/2026/)
 
-## Development
+## Commands
 
 - Install dependencies:
 
