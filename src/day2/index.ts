@@ -23,42 +23,18 @@ const setupCircuit = (): WayPoint => {
 obbbvb
 
 roygbvroygbvroygbvroygbvroygbvroygbvroygbvroygbv
- ^  ^     ^     ^^    ^
 
- 1,3,6,6,1,5
- */
+*/
 
 export const runRobot = (program: WaypointColor[]): number => {
   let waypoint: WayPoint = setupCircuit();
 
   let distance = 0;
-  let currIndex = 0;
-  let lastFoundIndex = -1;
   for (const color of program) {
-    // console.log("Current Waypoint:", waypoint.color.valueOf(), "looking for", color.valueOf());
-
-    // Last found and the current is the same
-    if (waypoint.color === color && lastFoundIndex === currIndex) {
-      // console.log("Current Waypoint is the same color, skipping.");
+    do {
       waypoint = waypoint.next();
       distance++;
-      currIndex++;
-    }
-
-    while (waypoint.color !== color) {
-      // console.log(
-      //   waypoint.color.valueOf(),
-      //   "!==",
-      //   color.valueOf(),
-      //   "moving to the next waypoint...",
-      // );
-      waypoint = waypoint.next();
-      distance++;
-      currIndex++;
-    }
-
-    // console.log("Found", color.valueOf());
-    lastFoundIndex = currIndex;
+    } while (waypoint.color !== color);
   }
 
   return distance;
