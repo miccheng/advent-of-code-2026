@@ -39,3 +39,30 @@ export const runRobot = (program: WaypointColor[]): number => {
 
   return distance;
 };
+
+export const maximiumDistanceProgramFor = (originalProgram: WaypointColor[]): WaypointColor[] => {
+  // Sequence: r-o-y-g-b-v
+  // Distance based order: r-v-b-g-y-o
+
+  const orderedColors: Record<WaypointColor, number> = {
+    [WaypointColor.Red]: 0,
+    [WaypointColor.Violet]: 0,
+    [WaypointColor.Blue]: 0,
+    [WaypointColor.Green]: 0,
+    [WaypointColor.Yellow]: 0,
+    [WaypointColor.Orange]: 0,
+  };
+
+  for (const color of originalProgram) {
+    orderedColors[color] = orderedColors[color] + 1;
+  }
+
+  const newProgram: WaypointColor[] = [];
+  for (const [color, count] of Object.entries(orderedColors)) {
+    for (let i = 0; i < count; i++) {
+      newProgram.push(color as WaypointColor);
+    }
+  }
+
+  return newProgram;
+};

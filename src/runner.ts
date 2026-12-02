@@ -11,8 +11,11 @@ const candidates2 = findThreeLeastCommonItems(day1_Data!);
 console.log("Answer 1B:", candidates2[0] * candidates2[1] * candidates2[2]);
 
 import { loadInput as day2Loader } from "./day2/loader.ts";
-import { runRobot } from "./day2/index.ts";
+import { runRobot, maximiumDistanceProgramFor } from "./day2/index.ts";
 
 console.log("Day 2:");
-const day2_Data = day2Loader("inputs/day2.txt");
-console.log("Answer 2A:", runRobot(day2_Data!));
+const program = day2Loader("inputs/day2.txt");
+console.log("Answer 2A:", runRobot(program!));
+
+const newProgram = maximiumDistanceProgramFor(program!);
+console.log("Answer 2B:", runRobot(newProgram!));
