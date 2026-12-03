@@ -19,3 +19,12 @@ console.log("Answer 2A:", runRobot(program!));
 
 const newProgram = maximiumDistanceProgramFor(program!);
 console.log("Answer 2B:", runRobot(newProgram!));
+
+import { loadInput as day3Loader } from "./day3/loader.ts";
+import { run as runDay3 } from "./day3/index.ts";
+
+console.log("Day 3:");
+const day3_Data = day3Loader("inputs/day3.txt");
+console.log("Answer 3A:", runDay3(day3_Data!));
+
+// console.log("Answer 3B:", runDay3(program!));
