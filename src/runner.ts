@@ -21,10 +21,9 @@ const newProgram = maximiumDistanceProgramFor(program!);
 console.log("Answer 2B:", runRobot(newProgram!));
 
 import { loadInput as day3Loader } from "./day3/loader.ts";
-import { findSquares } from "./day3/index.ts";
+import { findSquares, findRotatedSquares } from "./day3/index.ts";
 
 console.log("Day 3:");
 const day3_Data = day3Loader("inputs/day3.txt");
 console.log("Answer 3A:", findSquares(day3_Data!));
-
-// console.log("Answer 3B:", runDay3(program!));
+console.log("Answer 3B:", findRotatedSquares(day3_Data!));

@@ -108,3 +108,7 @@ export const findSquares = (grid: Landscape[][]): number => {
 
   return visited.size;
 };
+
+export const findRotatedSquares = (grid: Landscape[][]): number => {
+  return 0;
+};
